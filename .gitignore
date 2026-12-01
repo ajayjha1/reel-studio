@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+logs/
+Analysis/*
+!Analysis/.gitkeep
+Projects/*
+!Projects/.gitkeep
+Media/RawFootage/*
+Media/Audio/*
+Media/Output/drafts/*
+Media/Output/final/*
+!**/.gitkeep
+.work_*/
+.env
+.DS_Store

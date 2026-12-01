@@ -1,0 +1,209 @@
+# Editing styles. Each style is the rule-based baseline the planner follows;
+# the matching Skills/<skill>/SKILL.md is what Claude reads when refining a plan.
+#
+# mode: visual -> cuts driven by music beats + visual highlight scores
+#       speech -> cuts driven by transcript (silence removal / jump cuts)
+# order: chronological | score | hook (best clip first, then chronological)
+# transitions.types: any ffmpeg xfade name, or "cut"
+# zoom.type: none | slow_in | slow_out | punch
+# grade.tone: neutral | teal_orange | warm | cool | vivid | mono | faded
+
+caption_presets:
+  minimal:   {font: [Georgia, "Helvetica Neue", Arial], size: 0.042, color: "#FFFFFF", highlight: null, stroke: 2, stroke_color: "#000000", upper: false, words: 6, position: 0.80, animation: fade, box: false}
+  bold:      {font: [Impact, "Arial Black", "Arial Bold", Arial], size: 0.070, color: "#FFFFFF", highlight: "#FFE600", stroke: 6, stroke_color: "#000000", upper: true, words: 3, position: 0.68, animation: pop, box: false}
+  anime:     {font: ["Arial Black", Impact, Arial], size: 0.062, color: "#FFFFFF", highlight: "#FF3D9A", stroke: 7, stroke_color: "#1A0033", upper: true, words: 2, position: 0.70, animation: pop, box: false}
+  podcast:   {font: ["Arial Black", "Helvetica Neue", Arial], size: 0.055, color: "#FFFFFF", highlight: "#3DFF7A", stroke: 5, stroke_color: "#000000", upper: true, words: 4, position: 0.70, animation: pop, box: false}
+  clean:     {font: ["Helvetica Neue", Arial], size: 0.048, color: "#FFFFFF", highlight: "#FFD24A", stroke: 0, stroke_color: "#000000", upper: false, words: 5, position: 0.78, animation: slide, box: true}
+  cinematic_title: {font: [Georgia, "Times New Roman", Arial], size: 0.050, color: "#F2E9DC", highlight: null, stroke: 0, stroke_color: "#000000", upper: true, words: 8, position: 0.45, animation: fade, box: false, tracking: 0.25}
+
+styles:
+  cinematic:
+    label: Cinematic
+    skill: cinematic-editing
+    mode: visual
+    default_duration: 30
+    clip: {min: 2.0, max: 5.0}
+    beats_per_cut: 4
+    order: chronological
+    transitions: {types: [fade, dissolve, fadeblack], duration: 0.6, probability: 0.6}
+    speed: {base: 1.0, slowmo: 0.5, slowmo_probability: 0.35, ramp_probability: 0.1}
+    zoom: {type: slow_in, amount: 0.06, probability: 0.7}
+    reframe: crop
+    grade: {contrast: 1.08, saturation: 0.88, brightness: -0.02, gamma: 0.98, tone: teal_orange, vignette: true, grain: 5, bars: 0.07, sharpen: 0.0}
+    captions: {enabled: auto, preset: minimal}
+    music: {volume: 0.9, duck_under_speech: true}
+    source_audio: 0.15
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.35}
+    weights: {motion: 0.15, sharpness: 0.35, brightness: 0.25, faces: 0.15, audio: 0.10}
+
+  anime:
+    label: Anime / AMV
+    skill: anime-editing
+    mode: visual
+    default_duration: 20
+    clip: {min: 0.4, max: 2.0}
+    beats_per_cut: 1
+    order: score
+    transitions: {types: [fadewhite, cut, cut, zoomin, slideleft, pixelize], duration: 0.15, probability: 0.5}
+    speed: {base: 1.0, slowmo: 0.4, slowmo_probability: 0.15, ramp_probability: 0.3}
+    zoom: {type: punch, amount: 0.15, probability: 0.5}
+    reframe: crop
+    grade: {contrast: 1.15, saturation: 1.35, brightness: 0.02, gamma: 1.0, tone: vivid, vignette: false, grain: 0, bars: 0.0, sharpen: 0.8}
+    captions: {enabled: auto, preset: anime}
+    music: {volume: 1.0, duck_under_speech: false}
+    source_audio: 0.0
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.45}
+    weights: {motion: 0.45, sharpness: 0.25, brightness: 0.15, faces: 0.05, audio: 0.10}
+
+  movie:
+    label: Movie / Trailer
+    skill: movie-editing
+    mode: visual
+    default_duration: 45
+    clip: {min: 1.2, max: 4.5}
+    beats_per_cut: 2
+    order: chronological
+    transitions: {types: [fadeblack, cut, cut, dissolve], duration: 0.5, probability: 0.5}
+    speed: {base: 1.0, slowmo: 0.6, slowmo_probability: 0.2, ramp_probability: 0.1}
+    zoom: {type: slow_in, amount: 0.05, probability: 0.5}
+    reframe: crop
+    grade: {contrast: 1.12, saturation: 0.9, brightness: -0.03, gamma: 0.96, tone: teal_orange, vignette: true, grain: 4, bars: 0.09, sharpen: 0.0}
+    captions: {enabled: auto, preset: cinematic_title}
+    music: {volume: 0.95, duck_under_speech: true}
+    source_audio: 0.35
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.5}
+    weights: {motion: 0.25, sharpness: 0.25, brightness: 0.15, faces: 0.2, audio: 0.15}
+
+  gym:
+    label: Gym / Fitness
+    skill: gym-editing
+    mode: visual
+    default_duration: 20
+    clip: {min: 0.6, max: 2.5}
+    beats_per_cut: 2
+    order: hook
+    transitions: {types: [cut, cut, fadewhite, zoomin], duration: 0.12, probability: 0.35}
+    speed: {base: 1.0, slowmo: 0.45, slowmo_probability: 0.2, ramp_probability: 0.35}
+    zoom: {type: punch, amount: 0.12, probability: 0.45}
+    reframe: crop
+    grade: {contrast: 1.2, saturation: 0.95, brightness: -0.02, gamma: 0.95, tone: cool, vignette: true, grain: 3, bars: 0.0, sharpen: 0.6}
+    captions: {enabled: auto, preset: bold}
+    music: {volume: 1.0, duck_under_speech: false}
+    source_audio: 0.1
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.5}
+    weights: {motion: 0.45, sharpness: 0.2, brightness: 0.1, faces: 0.15, audio: 0.10}
+
+  travel:
+    label: Travel
+    skill: travel-editing
+    mode: visual
+    default_duration: 30
+    clip: {min: 1.0, max: 3.5}
+    beats_per_cut: 2
+    order: chronological
+    transitions: {types: [smoothleft, smoothup, fade, cut, zoomin], duration: 0.4, probability: 0.55}
+    speed: {base: 1.0, slowmo: 0.6, slowmo_probability: 0.2, ramp_probability: 0.15}
+    zoom: {type: slow_in, amount: 0.06, probability: 0.5}
+    reframe: crop
+    grade: {contrast: 1.06, saturation: 1.18, brightness: 0.02, gamma: 1.0, tone: warm, vignette: false, grain: 0, bars: 0.0, sharpen: 0.3}
+    captions: {enabled: auto, preset: clean}
+    music: {volume: 0.95, duck_under_speech: true}
+    source_audio: 0.15
+    sfx: {transition: whoosh, impact_on_drop: false, volume: 0.3}
+    weights: {motion: 0.25, sharpness: 0.3, brightness: 0.3, faces: 0.05, audio: 0.10}
+
+  podcast:
+    label: Podcast Clip
+    skill: podcast-editing
+    mode: speech
+    default_duration: 45
+    clip: {min: 1.0, max: 4.5}      # max: long single shots kill retention; splits alternate punch-ins
+    max_pause: 0.45
+    order: chronological
+    transitions: {types: [cut], duration: 0.0, probability: 0.0}
+    speed: {base: 1.0, slowmo: 1.0, slowmo_probability: 0.0, ramp_probability: 0.0}
+    zoom: {type: punch, amount: 0.1, probability: 0.9}   # ~alternating punch-ins (never two in a row)
+    reframe: crop
+    grade: {contrast: 1.05, saturation: 1.05, brightness: 0.0, gamma: 1.0, tone: neutral, vignette: false, grain: 0, bars: 0.0, sharpen: 0.3}
+    captions: {enabled: true, preset: podcast}
+    music: {volume: 0.12, duck_under_speech: true}
+    source_audio: 1.0
+    sfx: {transition: null, impact_on_drop: false, volume: 0.0}
+    weights: {motion: 0.05, sharpness: 0.1, brightness: 0.05, faces: 0.3, audio: 0.5}
+
+  motivational:
+    label: Motivational
+    skill: motivational-editing
+    mode: speech
+    default_duration: 30
+    clip: {min: 1.5, max: 6.0}
+    max_pause: 0.6
+    order: chronological
+    transitions: {types: [fade, cut, fadeblack], duration: 0.35, probability: 0.3}
+    speed: {base: 1.0, slowmo: 0.7, slowmo_probability: 0.0, ramp_probability: 0.0}
+    zoom: {type: slow_in, amount: 0.08, probability: 0.8}
+    reframe: crop
+    grade: {contrast: 1.15, saturation: 0.8, brightness: -0.03, gamma: 0.95, tone: teal_orange, vignette: true, grain: 4, bars: 0.0, sharpen: 0.2}
+    captions: {enabled: true, preset: bold}
+    music: {volume: 0.35, duck_under_speech: true}
+    source_audio: 1.0
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.3}
+    weights: {motion: 0.1, sharpness: 0.15, brightness: 0.1, faces: 0.2, audio: 0.45}
+
+  talking_head:
+    label: Talking Head
+    skill: talking-head-editing
+    mode: speech
+    default_duration: 40
+    clip: {min: 0.8, max: 5.0}
+    max_pause: 0.35
+    order: chronological
+    transitions: {types: [cut], duration: 0.0, probability: 0.0}
+    speed: {base: 1.0, slowmo: 1.0, slowmo_probability: 0.0, ramp_probability: 0.0}
+    zoom: {type: punch, amount: 0.1, probability: 0.9}
+    reframe: crop
+    grade: {contrast: 1.04, saturation: 1.06, brightness: 0.01, gamma: 1.0, tone: warm, vignette: false, grain: 0, bars: 0.0, sharpen: 0.3}
+    captions: {enabled: true, preset: bold}
+    music: {volume: 0.1, duck_under_speech: true}
+    source_audio: 1.0
+    sfx: {transition: null, impact_on_drop: false, volume: 0.0}
+    weights: {motion: 0.05, sharpness: 0.15, brightness: 0.1, faces: 0.3, audio: 0.4}
+
+  product_ad:
+    label: Product Ad
+    skill: product-ad-editing
+    mode: visual
+    default_duration: 15
+    clip: {min: 0.8, max: 2.5}
+    beats_per_cut: 2
+    order: hook
+    transitions: {types: [slideleft, zoomin, cut, smoothup], duration: 0.25, probability: 0.6}
+    speed: {base: 1.0, slowmo: 0.5, slowmo_probability: 0.25, ramp_probability: 0.1}
+    zoom: {type: slow_in, amount: 0.08, probability: 0.6}
+    reframe: crop
+    grade: {contrast: 1.08, saturation: 1.12, brightness: 0.03, gamma: 1.02, tone: neutral, vignette: false, grain: 0, bars: 0.0, sharpen: 0.5}
+    captions: {enabled: auto, preset: clean}
+    cta: "Shop now"
+    music: {volume: 0.9, duck_under_speech: true}
+    source_audio: 0.2
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.4}
+    weights: {motion: 0.2, sharpness: 0.4, brightness: 0.3, faces: 0.0, audio: 0.10}
+
+  viral:
+    label: Viral Fast-Paced
+    skill: viral-reels
+    mode: visual
+    default_duration: 15
+    clip: {min: 0.4, max: 1.6}
+    beats_per_cut: 1
+    order: hook
+    transitions: {types: [cut, cut, zoomin, fadewhite, slideup, slideleft], duration: 0.12, probability: 0.4}
+    speed: {base: 1.0, slowmo: 0.5, slowmo_probability: 0.1, ramp_probability: 0.3}
+    zoom: {type: punch, amount: 0.14, probability: 0.55}
+    reframe: crop
+    grade: {contrast: 1.12, saturation: 1.2, brightness: 0.02, gamma: 1.0, tone: vivid, vignette: false, grain: 0, bars: 0.0, sharpen: 0.6}
+    captions: {enabled: auto, preset: bold}
+    music: {volume: 1.0, duck_under_speech: true}
+    source_audio: 0.3
+    sfx: {transition: whoosh, impact_on_drop: true, volume: 0.5}
+    weights: {motion: 0.4, sharpness: 0.2, brightness: 0.15, faces: 0.15, audio: 0.10}

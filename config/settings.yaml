@@ -1,0 +1,80 @@
+# ReelStudio global settings. All paths are relative to the project root.
+# Credentials NEVER go here — use environment variables (see README).
+
+paths:
+  # All media lives under one parent folder: Media/
+  raw_footage: Media/RawFootage      # INPUT: drop source videos here
+  audio: Media/Audio                 # INPUT: music tracks for the edits
+  assets: Media/Assets               # fonts, sfx, luts, overlays, extra music
+  analysis: Analysis
+  projects: Projects
+  drafts: Media/Output/drafts        # OUTPUT: preview renders awaiting approval
+  final: Media/Output/final          # OUTPUT: approved, exported MP4s
+  logs: logs
+
+ffmpeg:
+  # "auto" = env FFMPEG_PATH / FFPROBE_PATH, then PATH lookup, then common install dirs.
+  ffmpeg: auto
+  ffprobe: auto
+  threads: 0            # 0 = let ffmpeg decide
+
+render:
+  fps: 30
+  encoder: auto         # auto = Apple VideoToolbox (hardware) on macOS, libx264 elsewhere | libx264 | h264_videotoolbox
+  draft:                # quick preview render (lower res, fast preset)
+    scale: 0.6667       # 1080x1920 -> 720x1280
+    preset: veryfast    # libx264 only
+    crf: 26             # libx264 only
+    vt_quality: 55      # VideoToolbox only (1-100)
+  final:                # full-quality render, only after approval
+    scale: 1.0
+    preset: medium
+    crf: 18
+    vt_quality: 72
+  audio_bitrate: 192k
+  sample_rate: 48000
+  loudness:             # Instagram plays back around -14 LUFS
+    I: -14
+    TP: -1.5
+    LRA: 11
+
+aspect_ratios:
+  "9:16": [1080, 1920]
+  "4:5": [1080, 1350]
+  "1:1": [1080, 1080]
+  "16:9": [1920, 1080]
+
+analysis:
+  sample_fps: 4             # frames/sec sampled for OpenCV analysis
+  analysis_width: 320       # frames are downscaled to this width for speed
+  scene_threshold: 0.45     # histogram distance that counts as a cut (0..1)
+  ffmpeg_scene_threshold: 0.08  # ffmpeg scene score for camera-angle cuts in similar-looking shots
+  min_scene_len: 0.8        # seconds
+  window: 2.0               # seconds; highlight scoring granularity
+  thumb_width: 360
+  silence_db: -35
+  silence_min: 0.35         # seconds
+  detect_faces: true
+  face_width: 640           # frame width for YuNet face/landmark detection (active speaker needs detail)
+  face_model_url: https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+
+transcription:
+  enabled: true
+  model: small              # tiny | base | small | medium | large-v3 (faster-whisper)
+  compute_type: int8
+  language: null            # null = auto-detect
+
+ai:
+  enabled: true
+  backend: auto             # auto | cli | api | off   (cli = `claude -p`, api = ANTHROPIC_API_KEY)
+  model: claude-opus-5-5
+  effort: medium
+  timeout: 300              # seconds
+  describe_scenes: false    # let Claude look at scene thumbnails during analysis (slower)
+
+watcher:
+  auto_analyze: true
+  stable_seconds: 3         # file must stop growing this long before it is processed
+
+video_extensions: [.mp4, .mov, .m4v, .mkv, .avi, .webm, .mts, .m2ts]
+audio_extensions: [.mp3, .wav, .m4a, .aac, .flac, .ogg, .aiff, .aif]

@@ -1,0 +1,10 @@
+numpy>=1.26
+opencv-python-headless>=4.9,<5
+pyyaml>=6
+pillow>=10.1
+streamlit>=1.35
+watchdog>=4
+faster-whisper>=1.0
+librosa>=0.10
+anthropic>=0.40
+pytest>=8

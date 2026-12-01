@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reelstudio"
+version = "0.1.0"
+description = "AI-assisted Instagram Reels editing automation (FFmpeg + OpenCV + Whisper + Claude)"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "numpy>=1.26", "opencv-python-headless>=4.9,<5", "pyyaml>=6", "pillow>=10.1",
+  "streamlit>=1.35", "watchdog>=4", "faster-whisper>=1.0", "librosa>=0.10", "anthropic>=0.40",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+reelstudio = "orchestration.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
